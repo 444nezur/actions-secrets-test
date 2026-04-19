@@ -1,0 +1,29 @@
+name: Secret Test Workflow
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Run secret test
+        run: |
+          echo "Testing secret access..."
+          if [ -n "${{ secrets.FLAG_SECRET }}" ]; then
+            echo "Secret exists (length: ${#FLAG_SECRET})"
+          else
+            echo "No secret found"
+          fi
+      
+      - name: Debug environment (safe)
+        run: |
+          echo "Environment variables (safe ones only):"
+          env | grep -v SECRET || echo "No secret env vars exposed"
